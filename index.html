@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samet Galery - Klasik Otomobil Arşivi</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
+
+        body { 
+            background-color: #050505; 
+            background-image: radial-gradient(circle, #1a1a1a 0%, #000000 100%);
+            color: #d4af37; 
+            min-height: 100vh;
+            font-family: 'Cormorant Garamond', serif; 
+            display: flex;
+            flex-direction: column;
+        }
+
+        header { 
+            text-align: center; 
+            padding: 70px 20px; 
+            background: rgba(0, 0, 0, 0.9); 
+            box-shadow: 0 4px 30px rgba(212, 175, 55, 0.1); 
+            border-bottom: 2px solid #d4af37;
+        }
+
+        h1 { 
+            font-family: 'Cinzel', serif; 
+            font-size: 4.5em; 
+            margin-bottom: 15px; 
+            color: #d4af37; 
+            text-transform: uppercase; 
+            letter-spacing: 5px; 
+            font-weight: 900;
+            text-shadow: 2px 2px 10px rgba(212, 175, 55, 0.3);
+        }
+
+        header p { 
+            color: #a89f91; 
+            font-size: 1.5em; 
+            margin-bottom: 35px; 
+            font-style: italic;
+        }
+
+        .filters { 
+            display: flex; 
+            justify-content: center; 
+            gap: 20px; 
+            flex-wrap: wrap; 
+        }
+
+        .filter-btn { 
+            font-family: 'Cinzel', serif;
+            background: transparent; 
+            color: #d4af37; 
+            border: 1px solid #d4af37; 
+            padding: 12px 35px; 
+            cursor: pointer; 
+            border-radius: 2px; 
+            transition: all 0.5s ease; 
+            font-size: 1.1em; 
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .filter-btn:hover, .filter-btn.active { 
+            background: #d4af37;
+            color: #000000;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .gallery-container { 
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: center; 
+            gap: 40px; 
+            padding: 60px 20px; 
+            max-width: 1400px; 
+            margin: auto; 
+            flex: 1; 
+        }
+
+        .car-card { 
+            background-color: #0a0a0a; 
+            border-radius: 4px; 
+            overflow: hidden; 
+            width: 380px; 
+            border: 1px solid #2a2415;
+            transition: all 0.6s ease; 
+            display: none;
+        }
+
+        .car-card.show { 
+            display: block; 
+            animation: fadeInVintage 1s ease forwards; 
+        }
+
+        .car-card:hover { 
+            transform: translateY(-8px); 
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2); 
+            border-color: #d4af37;
+        }
+
+        .car-card img { 
+            width: 100%; 
+            height: 240px; 
+            object-fit: cover; 
+            transition: 0.8s ease; 
+            filter: sepia(60%) contrast(120%) brightness(80%); 
+        }
+
+        .car-card:hover img { 
+            transform: scale(1.05); 
+            filter: sepia(0%) contrast(110%) brightness(100%); 
+        }
+
+        .car-info { 
+            padding: 25px; 
+            border-top: 2px solid #d4af37;
+            background: linear-gradient(180deg, #14110a 0%, #0a0a0a 100%);
+        }
+
+        .car-info h3 { 
+            font-family: 'Cinzel', serif;
+            margin-bottom: 20px; 
+            color: #d4af37; 
+            font-size: 1.4em; 
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .car-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed rgba(212, 175, 55, 0.3);
+        }
+
+        .spec-item {
+            background: rgba(212, 175, 55, 0.05);
+            padding: 8px 10px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 3px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.85em;
+            color: #a89f91;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .spec-item span {
+            color: #f5f5dc;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            font-size: 1.2em;
+            margin-top: 4px;
+        }
+
+        .car-info p { 
+            color: #c4bcae; 
+            font-size: 1.1em; 
+            line-height: 1.6; 
+            text-align: justify;
+        }
+
+        /* Footer Tasarımı */
+        footer {
+            background-color: #050505;
+            border-top: 1px solid #2a2415;
+            padding: 40px 20px 20px;
+            margin-top: 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            max-width: 1400px;
+            margin: auto;
+            gap: 20px;
+        }
+
+        .footer-brand {
+            text-align: center;
+        }
+
+        .footer-brand h2 {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .footer-brand p {
+            color: #a89f91;
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+
+        .footer-contact {
+            text-align: right;
+            border-left: 1px solid rgba(212, 175, 55, 0.2);
+            padding-left: 20px;
+        }
+
+        .footer-contact h4 {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .footer-contact p {
+            color: #a89f91;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+
+        .footer-bottom {
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: #7a7265;
+            border-top: 1px dashed rgba(212, 175, 55, 0.2);
+            padding-top: 15px;
+            text-align: center;
+            width: 100%;
+        }
+
+        @keyframes fadeInVintage {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-contact {
+                text-align: center;
+                border-left: none;
+                border-top: 1px solid rgba(212, 175, 55, 0.2);
+                padding-left: 0;
+                padding-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Samet Galery</h1>
+        <p>"Motor Seslerinde Saklı Kalan Asırlık Miras..."</p>
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterSelection('all')">Tüm Arşiv</button>
+            <button class="filter-btn" onclick="filterSelection('amerikan')">Amerikan Kaslı</button>
+            <button class="filter-btn" onclick="filterSelection('avrupa')">Avrupa Efsaneleri</button>
+            <button class="filter-btn" onclick="filterSelection('luks')">Lüks Klasikler</button>
+        </div>
+    </header>
+
+    <div class="gallery-container">
+        <!-- ================= AMERİKAN KASLI (14 ARAÇ) ================= -->
+        <div class="car-card amerikan">
+            <img src="/ARAÇYAR/indir.jpg" alt="Ford Mustang">
+            <div class="car-info">
+                <h3>Ford Mustang Boss 429</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1969</span></div>
+                    <div class="spec-item">Motor <span>7.0L V8</span></div>
+                    <div class="spec-item">Güç <span>375 BG</span></div>
+                    <div class="spec-item">Limitli Üretim <span>859 Adet</span></div>
+                </div>
+                <p>NASCAR yarışları için özel olarak geliştirilen devasa yarı-hemisferik motoruyla Amerikan kas otomobillerinin zirvesidir. Ham gücü ve agresif tasarımıyla sokak yarışlarına damga vurmuştur.</p>
+            </div>
+        </div>
+
+        <div class="car-card amerikan">
+            <img src="/ARAÇYAR/indir (1).jpg" alt="Chevrolet Corvette">
+            <div class="car-info">
+                <h3>Chevrolet Corvette C1</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1957</span></div>
+                    <div class="spec-item">Motor <span>4.6L V8</span></div>
+                    <div class="spec-item">Güç <span>283 BG</span></div>
+                    <div class="spec-item">Gövde <span>Fiberglas</span></div>
+                </div>
+                <p>Amerika'nın ilk gerçek spor otomobili. "Ramjet" mekanik yakıt enjeksiyon sistemini kullanarak "her inç küpe bir beygir" sınırını aşan tarihi bir mühendislik harikasıdır.</p>
+            </div>
+        </div>
+
+        <div class="car-card amerikan">
+            <img src="/ARAÇYAR/indir (2).jpg" alt="Dodge Charger">
+            <div class="car-info">
+                <h3>Dodge Charger R/T</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1970</span></div>
+                    <div class="spec-item">Motor <span>7.0L Hemi V8</span></div>
+                    <div class="spec-item">Güç <span>425 BG</span></div>
+                    <div class="spec-item">Tork <span>664 Nm</span></div>
+                </div>
+                <p>Heybetli ön ızgarası ve gizli farlarıyla asfaltı ağlatan bir efsane. Ağır gövdesine rağmen çeyrek mili saniyeler içinde geçmesini sağlayan muazzam bir tork canavarıdır.</p>
+            </div>
+        </div>
+
+        <div class="car-card amerikan">
+            <img src="/ARAÇYAR/indir (3).jpg" alt="Shelby Cobra">
+            <div class="car-info">
+                <h3>Shelby Cobra 427</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1967</span></div>
+                    <div class="spec-item">Motor <span>7.0L V8</span></div>
+                    <div class="spec-item">Güç <span>425 BG</span></div>
+                    <div class="spec-item">0-100 km/s <span>~4.2 Saniye</span></div>
+                </div>
+                <p>Carroll Shelby'nin İngiliz hafif şasisi ile dev Amerikan motorunu birleştirdiği ölümcül makine. Çekiş kontrolünün olmadığı yıllarda sürüşü cesaret isteyen saf bir pist silahıydı.</p>
+            </div>
+        </div>
+
+        <div class="car-card amerikan">
+            <img src="/ARAÇYAR/indir (4).jpg" alt="Chevrolet Camaro">
+            <div class="car-info">
+                <h3>Chevrolet Camaro Z/28</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1969</span></div>
+                    <div class="spec-item">Motor <span>4.9L V8</span></div>
+                    <div class="spec-item">Şanzıman <span>4 İleri Manuel</span></div>
+                    <div class="spec-item">Hedef <span>Trans-Am Yarışları</span></div>
+                </div>
+                <p>Ford Mustang'i tahtından etmek için yüksek devirli motorla donatılmıştır. Çift şeritli boyası ve yarışa hazır süspansiyon geometrisiyle en dengeli kaslı araçlardandır.</p>
+            </div>
+        </div>
+
+        <div class="car-card amerikan">
+            <img src="/ARAÇYAR/indir (15).jpg" alt="Pontiac GTO Judge">
+            <div class="car-info">
+                <h3>Pontiac GTO "The Judge"</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1970</span></div>
+                    <div class="spec-item">Motor <span>6.6L Ram Air V8</span></div>
+                    <div class="spec-item">Güç <span>366 BG</span></div>
+                    <div class="spec-item">Detay <span>Gösterişli Spoiler</span></div>
+                </div>
+                <p>Muscle car çağının en renkli ve isyankar temsilcilerinden. 'The Judge' paketiyle sokaklara hükmetmek için yaratılan bu araç, agresif tasarımıyla Amerikan kültürünün ikonlarındandır.</p>
+            </div>
+        </div>
+
+        <div class="car-card amerikan">
+            <img src="/ARAÇYAR/indir (16).jpg" alt="Plymouth Hemi Cuda">
+            <div class="car-info">
+                <h3>Plymouth Hemi 'Cuda</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1970</span></div>
+                    <div class="spec-item">Motor <span>7.0L Hemi V8</span></div>
+                    <div class="spec-item">Güç <span>425 BG</span></div>
+                    <div class="spec-item">0-100 km/s <span>5.8 Saniye</span></div>
+                </div>
+                <p>Efsanevi "Elephant Motor" (Fil Motoru) ile donatılmış drag yarışçısı. Nadirliği ve inanılmaz kalkış performansıyla bugün koleksiyonerlerin en çok aradığı kaslı Amerikan'dır.</p>
+            </div>
+        </div>
+
+        <div class="car-card amerikan">
+            <img src="/ARAÇYAR/indir (21).jpg" alt="Chevrolet Chevelle SS">
+            <div class="car-info">
+                <h3>Chevrolet Chevelle SS 454</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1970</span></div>
+                    <div class="spec-item">Motor <span>7.4L V8</span></div>
+                    <div class="spec-item">Güç <span>450 BG</span></div>
+                    <div class="spec-item">Özellik <span>Tork Canavarı</span></div>
+                </div>
+                <p>Kaslı Amerikan çağının en korkutucu makinelerinden biri. 454 kübik inçlik devasa motoruyla dönemin trafik ışığı yarışlarının yenilmez kralıydı.</p>
+            </div>
+        </div>
+
+        <div class="car-card amerikan">
+            <img src="/ARAÇYAR/indir (22).jpg" alt="Pontiac Firebird Trans Am">
+            <div class="car-info">
+                <h3>Pontiac Firebird Trans Am</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1969</span></div>
+                    <div class="spec-item">Motor <span>6.6L V8</span></div>
+                    <div class="spec-item">Güç <span>345 BG</span></div>
+                    <div class="spec-item">Hava Girişi <span>Ram Air IV</span></div>
+                </div>
+                <p>Beyaz gövdesi üzerine çekilen ikonik mavi şeritleri ve kaput üstü hava girişleriyle Pontiac'ın efsanevi Trans Am serisinin destansı başlangıç noktası.</p>
+            </div>
+        </div>
+
+        <div class="car-card amerikan">
+            <img src="/ARAÇYAR/indir (23).jpg" alt="Shelby Mustang GT350">
+            <div class="car-info">
+                <h3>Shelby Mustang GT350</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1965</span></div>
+                    <div class="spec-item">Motor <span>4.7L V8</span></div>
+                    <div class="spec-item">Güç <span>306 BG</span></div>
+                    <div class="spec-item">Tasarım <span>Pist Odaklı</span></div>
+                </div>
+                <p>Carroll Shelby'nin efsane dokunuşlarıyla sıradan bir aracı alıp safkan yarış makinesine dönüştürdüğü efsane. Hafifletilmiş gövdesiyle tam bir pist canavarıdır.</p>
+            </div>
+        </div>
+
+        <div class="car-card amerikan">
+            <img src="/ARAÇYAR/indir (24).jpg" alt="Plymouth Road Runner">
+            <div class="car-info">
+                <h3>Plymouth Road Runner</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1968</span></div>
+                    <div class="spec-item">Motor <span>6.3L V8</span></div>
+                    <div class="spec-item">Güç <span>335 BG</span></div>
+                    <div class="spec-item">Detay <span>İkonik Korna Sesi</span></div>
+                </div>
+                <p>Gösterişten uzak, sadece saf güce odaklanan ve Warner Bros çizgi film karakterinden adını alan, eşsiz ve agresif bir Amerikan performans otomobili.</p>
+            </div>
+        </div>
+
+        <div class="car-card amerikan">
+            <img src="/ARAÇYAR/indir (25).jpg" alt="Dodge Challenger R/T">
+            <div class="car-info">
+                <h3>Dodge Challenger R/T</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1970</span></div>
+                    <div class="spec-item">Motor <span>7.0L Hemi V8</span></div>
+                    <div class="spec-item">Güç <span>425 BG</span></div>
+                    <div class="spec-item">Platform <span>E-Body Tipi</span></div>
+                </div>
+                <p>Kaslı otomobil savaşına geç katılmasına rağmen kusursuz hatları, geniş ızgarası ve korkutucu Hemi motoruyla sokaklarda kalıcı iz bırakan unutulmaz bir klasik.</p>
+            </div>
+        </div>
+
+        <div class="car-card amerikan">
+            <img src="/ARAÇYAR/indir (26).jpg" alt="AMC AMX">
+            <div class="car-info">
+                <h3>AMC AMX</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1968</span></div>
+                    <div class="spec-item">Motor <span>6.4L V8</span></div>
+                    <div class="spec-item">Güç <span>315 BG</span></div>
+                    <div class="spec-item">Koltuk <span>Sadece İki Kişilik</span></div>
+                </div>
+                <p>Corvette'e doğrudan rakip olarak üretilmiş, kısa dingil mesafesi ve hafif yapısıyla sürüş dinamikleri oldukça agresif olan nadir bir Amerikan klasiğidir.</p>
+            </div>
+        </div>
+
+        <div class="car-card amerikan">
+            <img src="/ARAÇYAR/indir (27).jpg" alt="Ford Gran Torino">
+            <div class="car-info">
+                <h3>Ford Gran Torino</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1972</span></div>
+                    <div class="spec-item">Motor <span>5.8L V8</span></div>
+                    <div class="spec-item">Güç <span>248 BG</span></div>
+                    <div class="spec-item">Tasarım <span>Geniş Izgara Yapısı</span></div>
+                </div>
+                <p>Heybetli yapısı, geniş "balık ağzı" ön ızgarası ve oval hatlarıyla 70'lerin o havalı Amerikan sokak kültürünü en iyi yansıtan ikonik modellerden biridir.</p>
+            </div>
+        </div>
+
+        <!-- ================= AVRUPA EFSANELERİ (14 ARAÇ) ================= -->
+        <div class="car-card avrupa">
+            <img src="/ARAÇYAR/indir (5).jpg" alt="Porsche 911">
+            <div class="car-info">
+                <h3>Porsche 911 Carrera RS 2.7</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1973</span></div>
+                    <div class="spec-item">Motor <span>2.7L Boxer 6</span></div>
+                    <div class="spec-item">Ağırlık <span>975 kg</span></div>
+                    <div class="spec-item">Aerodinami <span>Ducktail Spoiler</span></div>
+                </div>
+                <p>İkonik rüzgarlığı ile aerodinamik bir devrim yaratan Carrera RS, ralli ve pist yarışları için inceltilmiş safkan bir Alman makinesi olup arkadan motor dinamiğini kusursuzlaştırmıştır.</p>
+            </div>
+        </div>
+
+        <div class="car-card avrupa">
+            <img src="/ARAÇYAR/indir (6).jpg" alt="Mercedes 300SL">
+            <div class="car-info">
+                <h3>Mercedes-Benz 300 SL</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1954</span></div>
+                    <div class="spec-item">Motor <span>3.0L L6</span></div>
+                    <div class="spec-item">Teknoloji <span>Yakıt Enjeksiyonu</span></div>
+                    <div class="spec-item">Tasarım <span>Martı Kanat Kapı</span></div>
+                </div>
+                <p>Dünyanın ilk direkt yakıt enjeksiyonlu motoruna sahip üretimi. Çelik boru şasisi nedeniyle mecburen icat edilen "Martı Kanat" kapıları onu fütüristik bir ikona çevirmiştir.</p>
+            </div>
+        </div>
+
+        <div class="car-card avrupa">
+            <img src="/ARAÇYAR/indir (7).jpg" alt="Ferrari 250 GTO">
+            <div class="car-info">
+                <h3>Ferrari 250 GTO</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1962</span></div>
+                    <div class="spec-item">Motor <span>3.0L V12 Colombo</span></div>
+                    <div class="spec-item">Güç <span>300 BG</span></div>
+                    <div class="spec-item">Limitli Üretim <span>39 Adet</span></div>
+                </div>
+                <p>Sadece Enzo Ferrari'nin bizzat onayladığı müşterilere satılan İtalyan efsanesi. Bugün müzayedelerde on milyonlarca dolara satılarak "Dünyanın en pahalı otomobili" unvanını taşır.</p>
+            </div>
+        </div>
+
+        <div class="car-card avrupa">
+            <img src="/ARAÇYAR/indir (8).jpg" alt="Lamborghini Miura">
+            <div class="car-info">
+                <h3>Lamborghini Miura SV</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1971</span></div>
+                    <div class="spec-item">Motor <span>3.9L V12 Ortadan</span></div>
+                    <div class="spec-item">Güç <span>385 BG</span></div>
+                    <div class="spec-item">Sınıf <span>İlk Süper Otomobil</span></div>
+                </div>
+                <p>Dünyanın ilk "Süper Otomobili" kabul edilir. Ortadan enine yerleştirilmiş motoru ve Marcello Gandini tarafından çizilmiş silüetiyle süper spor konseptini baştan yazmıştır.</p>
+            </div>
+        </div>
+
+        <div class="car-card avrupa">
+            <img src="/ARAÇYAR/indir (9).jpg" alt="Alfa Romeo">
+            <div class="car-info">
+                <h3>Alfa Romeo 33 Stradale</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1967</span></div>
+                    <div class="spec-item">Motor <span>2.0L V8</span></div>
+                    <div class="spec-item">Maks. Devir <span>10.000 d/d</span></div>
+                    <div class="spec-item">Limitli Üretim <span>18 Adet</span></div>
+                </div>
+                <p>Yarış arabasının yola uyarlanmış versiyonudur. Ufak V8 motorunun on bin devir çevirebilmesi ve kelebek kapılarıyla dönemin çok ötesinde, baş döndürücü bir İtalyan tasarımıdır.</p>
+            </div>
+        </div>
+
+        <div class="car-card avrupa">
+            <img src="/ARAÇYAR/indir (17).jpg" alt="BMW 507">
+            <div class="car-info">
+                <h3>BMW 507 Roadster</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1956</span></div>
+                    <div class="spec-item">Motor <span>3.2L V8</span></div>
+                    <div class="spec-item">Güç <span>150 BG</span></div>
+                    <div class="spec-item">Limitli Üretim <span>252 Adet</span></div>
+                </div>
+                <p>Elvis Presley'nin de sahip olduğu, kusursuz oranlara sahip Bavyeralı roadster. Yüksek üretim maliyetleri onu çok nadir kılmış, Alman otomotiv tasarımının zirvesi sayılmıştır.</p>
+            </div>
+        </div>
+
+        <div class="car-card avrupa">
+            <img src="/ARAÇYAR/indir (18).jpg" alt="Ferrari Dino">
+            <div class="car-info">
+                <h3>Ferrari Dino 246 GT</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1969</span></div>
+                    <div class="spec-item">Motor <span>2.4L V6 Ortadan</span></div>
+                    <div class="spec-item">Tasarım <span>Pininfarina</span></div>
+                    <div class="spec-item">Azami Hız <span>235 km/s</span></div>
+                </div>
+                <p>Enzo Ferrari'nin genç yaşta ölen oğlunun anısına isimlendirilmiş, motoru tam ortada konumlandırılan ve hafifliği sayesinde viraj kabiliyetiyle efsaneleşen zarif İtalyan şaheseri.</p>
+            </div>
+        </div>
+
+        <div class="car-card avrupa">
+            <img src="/ARAÇYAR/indir (28).jpg" alt="Lancia Stratos">
+            <div class="car-info">
+                <h3>Lancia Stratos HF</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1974</span></div>
+                    <div class="spec-item">Motor <span>2.4L V6 Ferrari</span></div>
+                    <div class="spec-item">Güç <span>190 BG</span></div>
+                    <div class="spec-item">Özellik <span>Ralli Efsanesi</span></div>
+                </div>
+                <p>Ralli parkurlarını domine etmek için tasarlanmış fütüristik kama tasarımı ve ortadan konumlu güçlü Ferrari motoruyla sınırları zorlayan eşsiz bir İtalyan başyapıtı.</p>
+            </div>
+        </div>
+
+        <div class="car-card avrupa">
+            <img src="/ARAÇYAR/indir (29).jpg" alt="Porsche 356">
+            <div class="car-info">
+                <h3>Porsche 356 Speedster</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1957</span></div>
+                    <div class="spec-item">Motor <span>1.6L Boxer 4</span></div>
+                    <div class="spec-item">Güç <span>60 BG</span></div>
+                    <div class="spec-item">Tasarım <span>Hafifletilmiş Kasa</span></div>
+                </div>
+                <p>Günümüzdeki Porsche efsanesinin tasarım kökeni. Basit, hafif ve aerodinamik yapısıyla yollarda pürüzsüz bir sürüş deneyimi sunan zamansız bir Alman klasiği.</p>
+            </div>
+        </div>
+
+        <div class="car-card avrupa">
+            <img src="/ARAÇYAR/indir (30).jpg" alt="BMW 3.0 CSL">
+            <div class="car-info">
+                <h3>BMW 3.0 CSL</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1972</span></div>
+                    <div class="spec-item">Motor <span>3.0L L6</span></div>
+                    <div class="spec-item">Güç <span>206 BG</span></div>
+                    <div class="spec-item">Lakap <span>Batmobile</span></div>
+                </div>
+                <p>"Batmobile" lakaplı agresif aerodinamik kiti ve hafif alüminyum gövde panelleriyle BMW'nin motor sporlarındaki o muazzam efsanesini başlatan modeldir.</p>
+            </div>
+        </div>
+
+        <div class="car-card avrupa">
+            <img src="/ARAÇYAR/indir (31).jpg" alt="De Tomaso Pantera">
+            <div class="car-info">
+                <h3>De Tomaso Pantera</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1971</span></div>
+                    <div class="spec-item">Motor <span>5.8L Ford V8</span></div>
+                    <div class="spec-item">Güç <span>330 BG</span></div>
+                    <div class="spec-item">Melez <span>İtalyan & Amerikan</span></div>
+                </div>
+                <p>İtalyan zarafetini acımasız Amerikan kasıyla birleştiren, vahşi görünümlü ve son derece gürültülü çalışan ortadan motorlu, egzotik bir süper spor efsanesidir.</p>
+            </div>
+        </div>
+
+        <div class="car-card avrupa">
+            <img src="/ARAÇYAR/indir (32).jpg" alt="Austin-Healey 3000">
+            <div class="car-info">
+                <h3>Austin-Healey 3000</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1965</span></div>
+                    <div class="spec-item">Motor <span>3.0L L6</span></div>
+                    <div class="spec-item">Güç <span>150 BG</span></div>
+                    <div class="spec-item">Tarz <span>İngiliz Roadster</span></div>
+                </div>
+                <p>Uzun kaputu, alçak oturma pozisyonu ve egzozundan yükselen o muhteşem boğuk sesle klasik İngiliz roadster ruhunu en saf haliyle sunan eşsiz bir tasarım.</p>
+            </div>
+        </div>
+
+        <div class="car-card avrupa">
+            <img src="/ARAÇYAR/indir (33).jpg" alt="Fiat Dino Spider">
+            <div class="car-info">
+                <h3>Fiat Dino Spider</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1966</span></div>
+                    <div class="spec-item">Motor <span>2.0L V6</span></div>
+                    <div class="spec-item">Güç <span>160 BG</span></div>
+                    <div class="spec-item">Detay <span>Ferrari Kalbi</span></div>
+                </div>
+                <p>Kaputunun altında Ferrari tasarımı bir V6 motor yatan, efsanevi Pininfarina çizgileriyle büyüleyen nadide ve çok zarif bir üstü açık İtalyan spor otomobili.</p>
+            </div>
+        </div>
+
+        <div class="car-card avrupa">
+            <img src="/ARAÇYAR/indir (34).jpg" alt="Maserati Ghibli">
+            <div class="car-info">
+                <h3>Maserati Ghibli</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1967</span></div>
+                    <div class="spec-item">Motor <span>4.7L V8</span></div>
+                    <div class="spec-item">Güç <span>310 BG</span></div>
+                    <div class="spec-item">Özellik <span>Köpekbalığı Burnu</span></div>
+                </div>
+                <p>Uzun ve alçak köpekbalığı silüetiyle döneminin en iddialı GT otomobillerinden biri. Yüksek konforu ve korkutucu yüksek hızı kusursuz şekilde harmanlar.</p>
+            </div>
+        </div>
+
+        <!-- ================= LÜKS KLASİKLER (13 ARAÇ) ================= -->
+        <div class="car-card luks">
+            <img src="/ARAÇYAR/indir (10).jpg" alt="Jaguar E-Type">
+            <div class="car-info">
+                <h3>Jaguar E-Type Series 1</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1961</span></div>
+                    <div class="spec-item">Motor <span>3.8L Sıralı 6</span></div>
+                    <div class="spec-item">Azami Hız <span>240 km/s</span></div>
+                    <div class="spec-item">Köken <span>İngiltere</span></div>
+                </div>
+                <p>Tanıtıldığında Enzo Ferrari'nin bile "Şimdiye kadar yapılmış en güzel otomobil" dediği İngiliz aristokratı. Uzun kaputu ve devrimsel süspansiyonuyla lüksün zirvesidir.</p>
+            </div>
+        </div>
+
+        <div class="car-card luks">
+            <img src="/ARAÇYAR/indir (11).jpg" alt="Aston Martin DB5">
+            <div class="car-info">
+                <h3>Aston Martin DB5</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1964</span></div>
+                    <div class="spec-item">Motor <span>4.0L Sıralı 6</span></div>
+                    <div class="spec-item">Güç <span>282 BG</span></div>
+                    <div class="spec-item">Popülerlik <span>007 James Bond</span></div>
+                </div>
+                <p>Dünyanın en ünlü otomobili. "Goldfinger" filminde James Bond'un aracı olmasıyla bir kültür ikonuna dönüşmüştür. Alüminyum motoru ve gizemiyle gerçek bir centilmen klasiğidir.</p>
+            </div>
+        </div>
+
+        <div class="car-card luks">
+            <img src="/ARAÇYAR/indir (12).jpg" alt="Rolls-Royce Classic">
+            <div class="car-info">
+                <h3>Rolls-Royce Silver Cloud II</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1959</span></div>
+                    <div class="spec-item">Motor <span>6.2L V8</span></div>
+                    <div class="spec-item">Odak Noktası <span>Mutlak Sessizlik</span></div>
+                    <div class="spec-item">Segment <span>Ultra Lüks</span></div>
+                </div>
+                <p>Tamamen sessizlik üzerine inşa edilmiş devasa bir saray. Kabin içindeki motor sesi o kadar iyi izole edilmiştir ki yüksek hızlarda bile sadece elektrikli saatin tıkırtısı duyulur.</p>
+            </div>
+        </div>
+
+        <div class="car-card luks">
+            <img src="/ARAÇYAR/indir (13).jpg" alt="Bugatti Type 57">
+            <div class="car-info">
+                <h3>Bugatti Type 57SC Atlantic</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1936</span></div>
+                    <div class="spec-item">Motor <span>3.3L Süperşarjlı 8</span></div>
+                    <div class="spec-item">Güç <span>200 BG</span></div>
+                    <div class="spec-item">Limitli Üretim <span>4 Adet</span></div>
+                </div>
+                <p>Art Deco hareketinin tekerlekler üzerindeki yansıması. Gövdesini bir arada tutan karakteristik perçinli omurgasıyla otomobil tarihinin Mona Lisa'sı olarak kabul edilmektedir.</p>
+            </div>
+        </div>
+
+        <div class="car-card luks">
+            <img src="/ARAÇYAR/indir (14).jpg" alt="Bentley">
+            <div class="car-info">
+                <h3>Bentley 8 Litre</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1930</span></div>
+                    <div class="spec-item">Motor <span>8.0L Sıralı 6</span></div>
+                    <div class="spec-item">Gövde Tipi <span>Koç Yapımı (Özel)</span></div>
+                    <div class="spec-item">Azami Hız <span>160 km/s (100 mph)</span></div>
+                </div>
+                <p>W.O. Bentley'nin en büyük başyapıtı. Dönemin en zengin iş insanları için özel ustalar tarafından gövdeleri elde dikilen, ihtişamlı ve devasa bir İngiliz lüks otomobilidir.</p>
+            </div>
+        </div>
+
+        <div class="car-card luks">
+            <img src="/ARAÇYAR/indir (19).jpg" alt="Mercedes 540K">
+            <div class="car-info">
+                <h3>Mercedes-Benz 540K</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1937</span></div>
+                    <div class="spec-item">Motor <span>5.4L Süperşarjlı 8</span></div>
+                    <div class="spec-item">Güç <span>180 BG</span></div>
+                    <div class="spec-item">Gövde <span>Special Roadster</span></div>
+                </div>
+                <p>Savaş öncesi dönemin en gösterişli, zarif ve pahalı otomobillerinden biri. Süperşarj devreye girdiğinde çıkardığı "uğultu" ile bilinen devasa ve prestijli bir mühendislik harikasıdır.</p>
+            </div>
+        </div>
+
+        <div class="car-card luks">
+            <img src="/ARAÇYAR/indir (20).jpg" alt="Bentley R-Type">
+            <div class="car-info">
+                <h3>Bentley R-Type Continental</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1955</span></div>
+                    <div class="spec-item">Motor <span>4.6L Sıralı 6</span></div>
+                    <div class="spec-item">Koltuk <span>4 Kişilik Lüks</span></div>
+                    <div class="spec-item">Azami Hız <span>190 km/s</span></div>
+                </div>
+                <p>Döneminin en hızlı dört kişilik otomobili. Alüminyum gövdesi ve arkaya doğru uzanan aerodinamik "Fastback" tasarımıyla uzun kıtalararası yolculukları bir lüks şölenine dönüştürmüştür.</p>
+            </div>
+        </div>
+
+        <div class="car-card luks">
+            <img src="/ARAÇYAR/indir (35).jpg" alt="Duesenberg Model J">
+            <div class="car-info">
+                <h3>Duesenberg Model J</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1935</span></div>
+                    <div class="spec-item">Motor <span>6.9L Sıralı 8</span></div>
+                    <div class="spec-item">Güç <span>265 BG</span></div>
+                    <div class="spec-item">Sınıf <span>Kralların Aracı</span></div>
+                </div>
+                <p>Savaş öncesi dönemin tartışmasız en görkemli, en güçlü ve en pahalı Amerikan lüks otomobili. Sokaklarda gezinen kusursuz bir gösteriş ve ihtişam sembolü.</p>
+            </div>
+        </div>
+
+        <div class="car-card luks">
+            <img src="/ARAÇYAR/indir (36).jpg" alt="Lincoln Continental">
+            <div class="car-info">
+                <h3>Lincoln Continental Mark II</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1956</span></div>
+                    <div class="spec-item">Motor <span>6.0L V8</span></div>
+                    <div class="spec-item">Güç <span>285 BG</span></div>
+                    <div class="spec-item">İşçilik <span>Ultra Lüks El Yapımı</span></div>
+                </div>
+                <p>Döneminin Avrupa markalarına rakip olarak üretilmiş, tamamen elde birleştirilen ve pürüzsüz zarif hatlarıyla büyüleyen seçkin bir Amerikan lüks klasiği.</p>
+            </div>
+        </div>
+
+        <div class="car-card luks">
+            <img src="/ARAÇYAR/indir (37).jpg" alt="Mercedes 600 Pullman">
+            <div class="car-info">
+                <h3>Mercedes-Benz 600 Pullman</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1971</span></div>
+                    <div class="spec-item">Motor <span>6.3L V8</span></div>
+                    <div class="spec-item">Sistem <span>Tam Hidrolik</span></div>
+                    <div class="spec-item">Statü <span>Makam Aracı</span></div>
+                </div>
+                <p>Devlet başkanlarının, kralların ve ünlülerin tercihi. Devasa boyutu ve camlardan koltuklara kadar her şeyi kontrol eden hidrolik sistemleriyle mühendisliğin lüksle buluştuğu noktadır.</p>
+            </div>
+        </div>
+
+        <div class="car-card luks">
+            <img src="/ARAÇYAR/indir (38).jpg" alt="Cadillac V-16">
+            <div class="car-info">
+                <h3>Cadillac V-16</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1939</span></div>
+                    <div class="spec-item">Motor <span>7.4L V16</span></div>
+                    <div class="spec-item">Güç <span>185 BG</span></div>
+                    <div class="spec-item">Motor Yapısı <span>Pürüzsüz Güç</span></div>
+                </div>
+                <p>Kaputunun altındaki 16 silindirli motoruyla eşsiz bir mühendislik şovu. Dönemin en sessiz ve titreşimsiz çalışan, yolcularına adeta bulutların üzerinde hissettiren lüks kabini.</p>
+            </div>
+        </div>
+
+        <div class="car-card luks">
+            <img src="/ARAÇYAR/indir (39).jpg" alt="Alfa Romeo 8C">
+            <div class="car-info">
+                <h3>Alfa Romeo 8C 2900B</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1938</span></div>
+                    <div class="spec-item">Motor <span>2.9L Süperşarj 8</span></div>
+                    <div class="spec-item">Güç <span>180 BG</span></div>
+                    <div class="spec-item">Sınıf <span>Sanat Eseri</span></div>
+                </div>
+                <p>Hem efsanevi Le Mans yarışlarında fırtına gibi esen hem de zengin aristokratların malikanelerini süsleyen heykelsi, inanılmaz bir İtalyan başyapıtı.</p>
+            </div>
+        </div>
+
+        <div class="car-card luks">
+            <img src="/ARAÇYAR/indir (40).jpg" alt="Maserati Quattroporte">
+            <div class="car-info">
+                <h3>Maserati Quattroporte I</h3>
+                <div class="car-specs">
+                    <div class="spec-item">Üretim Yılı <span>1963</span></div>
+                    <div class="spec-item">Motor <span>4.1L V8</span></div>
+                    <div class="spec-item">Güç <span>256 BG</span></div>
+                    <div class="spec-item">Tasarım <span>Hızlı Lüks Sedan</span></div>
+                </div>
+                <p>Spor otomobil performansını dört kapılı lüks ve ferah bir kabinle birleştiren ilk otomobillerden. Aristokratik İtalyan zevkinin yollarda giden tekerlekli yansıması.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Kişiselleştirilmiş Footer (Alt Bilgi) Alanı -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>Samet Galery</h2>
+                <p>Klasik Otomobil Dijital Arşivi</p>
+            </div>
+            
+            <div class="footer-contact">
+                <h4>Geliştirici İletişim</h4>
+                <p><strong>Ad Soyad:</strong> Samet Karabal</p>
+                <p><strong>Telefon:</strong> 05910951897</p>
+                <p><strong>E-Posta:</strong> sametkarabal8@gmail.com</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2026 Samet Karabal. Tüm Hakları Saklıdır. | 11. Sınıf Web Geliştirme Performans Projesi
+        </div>
+    </footer>
+
+    <!-- JavaScript (Filtreleme Mantığı) -->
+    <script>
+        filterSelection("all");
+
+        function filterSelection(c) {
+            var x, i;
+            x = document.getElementsByClassName("car-card");
+            if (c == "all") c = "";
+            
+            for (i = 0; i < x.length; i++) {
+                removeClass(x[i], "show");
+                if (x[i].className.indexOf(c) > -1) addClass(x[i], "show");
+            }
+
+            var btns = document.getElementsByClassName("filter-btn");
+            for (var j = 0; j < btns.length; j++) {
+                btns[j].classList.remove("active");
+                if (c === "" && j === 0) {
+                    btns[j].classList.add("active");
+                } else if (btns[j].getAttribute("onclick").includes(c) && c !== "") {
+                    btns[j].classList.add("active");
+                }
+            }
+        }
+
+        function addClass(element, name) {
+            var i, arr1, arr2;
+            arr1 = element.className.split(" ");
+            arr2 = name.split(" ");
+            for (i = 0; i < arr2.length; i++) {
+                if (arr1.indexOf(arr2[i]) == -1) {
+                    element.className += " " + arr2[i];
+                }
+            }
+        }
+
+        function removeClass(element, name) {
+            var i, arr1, arr2;
+            arr1 = element.className.split(" ");
+            arr2 = name.split(" ");
+            for (i = 0; i < arr2.length; i++) {
+                while (arr1.indexOf(arr2[i]) > -1) {
+                    arr1.splice(arr1.indexOf(arr2[i]), 1);     
+                }
+            }
+            element.className = arr1.join(" ");
+        }
+    </script>
+</body>
+</html>
